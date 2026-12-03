@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outside Co. — Non-linear thinkers | Lealtad, Suscripciones y Estrategia</title>
+  <meta name="description" content="Consultoría de lealtad, suscripciones, retención, estrategia, data y tecnología en Santiago, Chile." />
+
+  <!-- Tipografía geométrica limpia: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de tokens visuales estilo Outside Co. -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            stoneCard: '#F0EFEB',
+            lavenderCard: '#EFEDF2',
+            hairline: '#D8D4DE',
+            espresso: '#18121E',
+            espressoDeep: '#201C2D',
+            ink: '#141118',
+            inkMuted: '#575260',
+            periwinkle: '#8E76C4',
+            softLavender: '#C7B8E8',
+            limeAccent: '#DDF27E',
+            limeHover: '#E4F497',
+          },
+          letterSpacing: {
+            eyebrow: '0.16em',
+            tightDisplay: '-0.03em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base editoriales y precisión de líneas */
+    body {
+      background-color: #FAF9F6;
+      color: #141118;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Animación sutil de rotación para el diagrama no-lineal en el Hero */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes reverseSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-slow {
+      transform-origin: 220px 220px;
+      animation: slowSpin 48s linear infinite;
+    }
+    .orbit-reverse {
+      transform-origin: 220px 220px;
+      animation: reverseSpin 36s linear infinite;
+    }
+
+    /* Transiciones nítidas en botones rectangulares estilo Outside */
+    .btn-outside {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-outside:hover .arrow-diag {
+      transform: translate(2px, -2px);
+    }
+    .arrow-diag {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-ink selection:bg-softLavender selection:text-ink overflow-x-hidden">
+
+  <!-- =====================================================================
+       CONFIGURACIÓN RÁPIDA PARA GITHUB PAGES (GMAIL):
+       Cambia el correo en el bloque <script> al final del archivo donde dice:
+       const DEFAULT_GMAIL = "tu.correo@gmail.com";
+       También puedes probarlo en vivo desde el botón discreto en la sección Contacto.
+  ====================================================================== -->
+
+  <!-- 1. TOP BAR MINIMALISTA -->
+  <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- Identidad de marca -->
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-ink">
+          OUTSIDE CO<span class="text-periwinkle">.</span>
+        </span>
+        <span class="hidden md:inline-block text-[10px] font-semibold uppercase tracking-eyebrow px-2.5 py-1 bg-stoneCard border border-hairline text-inkMuted">
+          Non-linear thinkers
+        </span>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-inkMuted">
+        <a href="#que-hacemos" class="hover:text-ink transition-colors">Qué hacemos</a>
+        <a href="#como-trabajamos" class="hover:text-ink transition-colors">Cómo trabajamos</a>
+        <a href="#perspectiva" class="hover:text-ink transition-colors">Perspectiva</a>
+      </nav>
+
+      <!-- CTA Principal + Menú Móvil -->
+      <div class="flex items-center gap-3">
+        <a href="#contacto"
+           class="btn-outside inline-flex items-center justify-center gap-2 bg-espresso text-alabaster hover:bg-periwinkle hover:text-ink font-display font-semibold text-xs sm:text-sm px-4 sm:px-5 py-3 border border-espresso">
+          <span>Contactar a Outside</span>
+          <span class="arrow-diag" aria-hidden="true">↗</span>
+        </a>
+
+        <button id="mobile-menu-btn"
+                type="button"
+                aria-label="Abrir menú de navegación"
+                class="lg:hidden p-3 border border-hairline bg-stoneCard text-ink hover:bg-espresso hover:text-alabaster transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Navegación Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-alabaster px-5 py-6 space-y-4">
+      <div class="text-[10px] font-semibold uppercase tracking-eyebrow text-inkMuted">
+        Non-linear thinkers · Santiago, Chile
+      </div>
+      <nav class="flex flex-col space-y-3 font-display font-semibold text-lg">
+        <a href="#que-hacemos" class="mobile-link py-1 border-b border-hairline/60 hover:text-periwinkle">01 / Qué hacemos</a>
+        <a href="#como-trabajamos" class="mobile-link py-1 border-b border-hairline/60 hover:text-periwinkle">02 / Cómo trabajamos</a>
+        <a href="#perspectiva" class="mobile-link py-1 border-b border-hairline/60 hover:text-periwinkle">03 / Perspectiva</a>
+        <a href="#contacto" class="mobile-link py-1 text-periwinkle">Contactar a Outside ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Columna Izquierda: Propuesta de Valor -->
+          <div class="lg:col-span-7 space-y-8">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-2 h-2 bg-periwinkle inline-block"></span>
+              <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">
+                Consultoría de lealtad, suscripciones y retención
+              </p>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.65rem] leading-[1.06] tracking-tightDisplay text-ink">
+              Relaciones con clientes que se traducen en
+              <span class="block text-periwinkle mt-1">crecimiento medible.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-inkMuted leading-relaxed max-w-2xl font-normal">
+              Combinamos estrategia, data y tecnología para diseñar ecosistemas de lealtad, suscripciones y monetización que incrementan el valor de vida de cada cliente.
+            </p>
+
+            <!-- Botones Rectangulares -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a href="#contacto"
+                 class="btn-outside inline-flex items-center justify-center gap-3 bg-espresso text-alabaster hover:bg-limeAccent hover:text-ink font-display font-semibold text-sm sm:text-base px-7 py-4 border border-espresso">
+                <span>Contactar a Outside</span>
+                <span class="arrow-diag text-base" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="#que-hacemos"
+                 class="btn-outside inline-flex items-center justify-center gap-3 bg-transparent text-ink hover:bg-stoneCard font-display font-semibold text-sm sm:text-base px-7 py-4 border border-hairline">
+                <span>Explorar enfoque</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <!-- Métricas / Pilares discretos -->
+            <div class="pt-6 border-t border-hairline grid grid-cols-3 gap-4 max-w-xl">
+              <div>
+                <span class="block text-[10px] uppercase tracking-eyebrow text-inkMuted">Enfoque</span>
+                <span class="font-display font-bold text-sm sm:text-base text-ink">No-lineal</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-eyebrow text-inkMuted">Núcleo</span>
+                <span class="font-display font-bold text-sm sm:text-base text-ink">Estrategia + Data</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-eyebrow text-inkMuted">Base</span>
+                <span class="font-display font-bold text-sm sm:text-base text-ink">Santiago, CL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Motivo Geométrico Interactivo (Non-linear Growth Loops) -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-full max-w-[440px] bg-stoneCard border border-hairline p-6 sm:p-8 relative">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-eyebrow text-inkMuted mb-4">
+                <span>FIG 01. CUSTOMER VALUE LOOP</span>
+                <span id="loop-status-badge" class="px-2 py-0.5 bg-limeAccent text-ink font-bold">ACTIVO</span>
+              </div>
+
+              <!-- SVG Geométrico Interactivo -->
+              <svg id="nonlinear-svg" viewBox="0 0 440 440" class="w-full h-auto cursor-pointer select-none" role="img" aria-label="Diagrama interactivo de ciclos no lineales de crecimiento de clientes">
+                <!-- Retícula editorial de fondo -->
+                <line x1="220" y1="20" x2="220" y2="420" stroke="#D8D4DE" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="20" y1="220" x2="420" y2="220" stroke="#D8D4DE" stroke-width="1" stroke-dasharray="3 3" />
+                <rect x="44" y="44" width="352" height="352" fill="none" stroke="#D8D4DE" stroke-width="1" />
+
+                <!-- Órbita exterior -->
+                <g class="orbit-slow">
+                  <circle cx="220" cy="220" r="165" fill="none" stroke="#141118" stroke-width="1.25" />
+                  <circle cx="220" cy="55" r="7" fill="#8E76C4" />
+                  <circle cx="385" cy="220" r="7" fill="#18121E" />
+                  <circle cx="220" cy="385" r="7" fill="#DDF27E" stroke="#18121E" stroke-width="1.5" />
+                  <circle cx="55" cy="220" r="7" fill="#FAF9F6" stroke="#18121E" stroke-width="1.5" />
+                </g>
+
+                <!-- Órbita intermedia excéntrica -->
+                <g class="orbit-reverse">
+                  <ellipse cx="220" cy="220" rx="125" ry="92" transform="rotate(-28 220 220)" fill="none" stroke="#8E76C4" stroke-width="1.5" />
+                  <rect x="298" y="138" width="12" height="12" fill="#8E76C4" />
+                  <rect x="130" y="290" width="12" height="12" fill="#18121E" />
+                </g>
+
+                <!-- Trayectoria no-lineal central -->
+                <path d="M 110 250 C 145 110, 295 330, 330 190" fill="none" stroke="#18121E" stroke-width="2" />
+                <circle cx="220" cy="220" r="46" fill="#18121E" />
+                <circle cx="220" cy="220" r="18" fill="#DDF27E" />
+
+                <!-- Etiquetas en los cuadrantes -->
+                <text x="58" y="68" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#575260" letter-spacing="1.5">KNOW</text>
+                <text x="322" y="68" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#575260" letter-spacing="1.5">DESIGN</text>
+                <text x="314" y="382" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#575260" letter-spacing="1.5">ACTIVATE</text>
+                <text x="58" y="382" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#575260" letter-spacing="1.5">MEASURE</text>
+              </svg>
+
+              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs text-inkMuted">
+                <span id="loop-caption">Haz clic en el diagrama para alternar vectores LTV</span>
+                <span class="font-display font-bold text-ink">LTV ↑</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN 01 / QUÉ HACEMOS -->
+    <section id="que-hacemos" class="border-b border-hairline py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Encabezado de Sección -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 sm:mb-16 items-end">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-eyebrow text-periwinkle">
+              01 / QUÉ HACEMOS
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tightDisplay text-ink leading-[1.1]">
+              Capacidades diseñadas para capturar valor recurrente<span class="text-periwinkle">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-inkMuted text-base sm:text-lg leading-relaxed">
+              Conectamos la promesa de marca con la arquitectura financiera y tecnológica que sostiene la recurrencia en el tiempo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid de 5 Tarjetas Numeradas (01 a 05) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Card 01 -->
+          <article class="bg-stoneCard border border-hairline p-8 flex flex-col justify-between hover:border-espresso transition-colors group">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-display font-bold text-xs tracking-eyebrow text-periwinkle">01 / CAPACIDAD</span>
+                <span class="w-8 h-8 flex items-center justify-center border border-hairline bg-alabaster text-xs font-display font-bold group-hover:bg-limeAccent transition-colors">01</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-4 tracking-tight">
+                Lealtad y Beneficios<span class="text-periwinkle">.</span>
+              </h3>
+              <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+                Arquitectura de programas de fidelización, mecánicas de acumulación y redención, niveles de membresía y ecosistemas de beneficios con impacto real en frecuencia y margen.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">
+              Frecuencia · Engagement · Margen
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="bg-stoneCard border border-hairline p-8 flex flex-col justify-between hover:border-espresso transition-colors group">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-display font-bold text-xs tracking-eyebrow text-periwinkle">02 / CAPACIDAD</span>
+                <span class="w-8 h-8 flex items-center justify-center border border-hairline bg-alabaster text-xs font-display font-bold group-hover:bg-limeAccent transition-colors">02</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-4 tracking-tight">
+                Suscripciones y Retención<span class="text-periwinkle">.</span>
+              </h3>
+              <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+                Diseño de modelos recurrentes, propuestas de valor por tier, estrategias de onboarding y playbooks preventivos contra el churn voluntario e involuntario.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">
+              MRR · Churn Reduction · Onboarding
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="bg-stoneCard border border-hairline p-8 flex flex-col justify-between hover:border-espresso transition-colors group">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-display font-bold text-xs tracking-eyebrow text-periwinkle">03 / CAPACIDAD</span>
+                <span class="w-8 h-8 flex items-center justify-center border border-hairline bg-alabaster text-xs font-display font-bold group-hover:bg-limeAccent transition-colors">03</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-4 tracking-tight">
+                Estrategia de Clientes y Audiencias<span class="text-periwinkle">.</span>
+              </h3>
+              <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+                Segmentación accionable por valor y comportamiento, mapeo de momentos críticos del ciclo de vida y priorización de inversión comercial según potencial de LTV.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">
+              Segmentación · Ciclo de Vida · LTV
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="bg-stoneCard border border-hairline p-8 flex flex-col justify-between hover:border-espresso transition-colors group">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-display font-bold text-xs tracking-eyebrow text-periwinkle">04 / CAPACIDAD</span>
+                <span class="w-8 h-8 flex items-center justify-center border border-hairline bg-alabaster text-xs font-display font-bold group-hover:bg-limeAccent transition-colors">04</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-4 tracking-tight">
+                Monetización y Alianzas<span class="text-periwinkle">.</span>
+              </h3>
+              <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+                Activación de nuevas fuentes de ingresos a partir de la base de clientes: ecosistemas de partners, co-branding, retail media y acuerdos estratégicos B2B2C.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">
+              Partnerships · Retail Media · Nuevos Ingresos
+            </div>
+          </article>
+
+          <!-- Card 05 -->
+          <article class="bg-stoneCard border border-hairline p-8 flex flex-col justify-between hover:border-espresso transition-colors group md:col-span-2 lg:col-span-2">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-display font-bold text-xs tracking-eyebrow text-periwinkle">05 / CAPACIDAD</span>
+                <span class="w-8 h-8 flex items-center justify-center border border-hairline bg-alabaster text-xs font-display font-bold group-hover:bg-limeAccent transition-colors">05</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-4 tracking-tight">
+                Data, Analytics y Martech<span class="text-periwinkle">.</span>
+              </h3>
+              <p class="text-inkMuted text-sm sm:text-base leading-relaxed max-w-2xl">
+                Modelos predictivos de propensión y abandono, definición de stack tecnológico (CDP, CRM, motores de lealtad) y tableros ejecutivos para operar decisiones con rigor cuantitativo.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">
+              <span>Modelos Predictivos · CDP & CRM · Experimentación</span>
+              <span class="text-ink">Arquitectura Orientada a Resultados →</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN 02 / CÓMO TRABAJAMOS (Alto Contraste Espresso #18121E) -->
+    <section id="como-trabajamos" class="bg-espresso text-alabaster py-20 sm:py-28 border-b border-espressoDeep">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Cabecera Oscura -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-end">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-3">
+              <span class="px-2.5 py-1 bg-limeAccent text-ink font-display font-bold text-[11px] uppercase tracking-eyebrow">
+                Metodología Continua
+              </span>
+              <p class="text-xs font-semibold uppercase tracking-eyebrow text-softLavender">
+                02 / CÓMO TRABAJAMOS
+              </p>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tightDisplay text-alabaster leading-[1.1]">
+              Un sistema operativo cerrado entre diagnóstico y ejecución<span class="text-limeAccent">.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-4">
+            <p class="text-alabaster/75 text-base leading-relaxed">
+              Evitamos presentaciones estáticas. Operamos en ciclos iterativos donde cada hipótesis se valida contra métricas reales de negocio.
+            </p>
+          </div>
+        </div>
+
+        <!-- Loop Continuo de 4 Pasos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-alabaster/15">
+          
+          <!-- Paso 1: Know -->
+          <div class="p-8 border-b sm:border-b-0 sm:border-r border-alabaster/15 bg-espressoDeep/60 hover:bg-espressoDeep transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold uppercase tracking-eyebrow text-limeAccent">FASE 01</span>
+                <span class="text-xs text-alabaster/50 font-mono">01 → 02</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-alabaster mb-1">
+                Know<span class="text-limeAccent">.</span>
+              </h3>
+              <p class="text-xs uppercase tracking-eyebrow text-softLavender mb-5">Conocer</p>
+              <p class="text-sm text-alabaster/80 leading-relaxed">
+                Auditamos cohortes, unit economics, fugas de retención y madurez tecnológica para identificar dónde se crea y dónde se destruye valor hoy.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-alabaster/10 text-[11px] uppercase tracking-eyebrow text-alabaster/50">
+              Diagnóstico de Cohortes y P&L
+            </div>
+          </div>
+
+          <!-- Paso 2: Design -->
+          <div class="p-8 border-b lg:border-b-0 lg:border-r border-alabaster/15 bg-espressoDeep/60 hover:bg-espressoDeep transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold uppercase tracking-eyebrow text-limeAccent">FASE 02</span>
+                <span class="text-xs text-alabaster/50 font-mono">02 → 03</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-alabaster mb-1">
+                Design<span class="text-limeAccent">.</span>
+              </h3>
+              <p class="text-xs uppercase tracking-eyebrow text-softLavender mb-5">Diseñar</p>
+              <p class="text-sm text-alabaster/80 leading-relaxed">
+                Modelamos la propuesta de valor, reglas del programa o suscripción, casos de negocio financieros y la arquitectura de datos necesaria.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-alabaster/10 text-[11px] uppercase tracking-eyebrow text-alabaster/50">
+              Blueprint Estratégico y Financiero
+            </div>
+          </div>
+
+          <!-- Paso 3: Activate -->
+          <div class="p-8 border-b sm:border-b-0 sm:border-r border-alabaster/15 bg-espressoDeep/60 hover:bg-espressoDeep transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold uppercase tracking-eyebrow text-limeAccent">FASE 03</span>
+                <span class="text-xs text-alabaster/50 font-mono">03 → 04</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-alabaster mb-1">
+                Activate<span class="text-limeAccent">.</span>
+              </h3>
+              <p class="text-xs uppercase tracking-eyebrow text-softLavender mb-5">Activar</p>
+              <p class="text-sm text-alabaster/80 leading-relaxed">
+                Orquestamos el lanzamiento junto a tus equipos de producto, marketing, tecnología y alianzas, priorizando velocidad de salida y adopción.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-alabaster/10 text-[11px] uppercase tracking-eyebrow text-alabaster/50">
+              Implementación y Orquestación
+            </div>
+          </div>
+
+          <!-- Paso 4: Measure -->
+          <div class="p-8 bg-espressoDeep/60 hover:bg-espressoDeep transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold uppercase tracking-eyebrow text-limeAccent">FASE 04</span>
+                <span class="text-xs text-limeAccent font-mono">04 ↺ 01</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-alabaster mb-1">
+                Measure<span class="text-limeAccent">.</span>
+              </h3>
+              <p class="text-xs uppercase tracking-eyebrow text-softLavender mb-5">Medir</p>
+              <p class="text-sm text-alabaster/80 leading-relaxed">
+                Evaluamos incrementalidad con grupos de control, calibramos incentivos y retroalimentamos el ciclo para escalar lo que realmente mueve la aguja.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-alabaster/10 text-[11px] uppercase tracking-eyebrow text-limeAccent">
+              Incrementalidad y Optimización Continua
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN 03 / PERSPECTIVA -->
+    <section id="perspectiva" class="bg-alabaster py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="mb-14 sm:mb-16 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-eyebrow text-periwinkle">
+            03 / PERSPECTIVA
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tightDisplay text-ink leading-[1.1] max-w-3xl">
+            Principios que guían nuestras decisiones<span class="text-periwinkle">.</span>
+          </h2>
+        </div>
+
+        <!-- Tres observaciones estratégicas en bloques tipográficos limpios -->
+        <div class="divide-y divide-hairline border-t border-b border-hairline">
+          
+          <!-- Observación 1 -->
+          <div class="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            <div class="lg:col-span-2">
+              <span class="text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">TESIS 01</span>
+            </div>
+            <div class="lg:col-span-5">
+              <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink leading-tight">
+                Un beneficio es el comienzo<span class="text-periwinkle">.</span>
+              </h3>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-inkMuted text-base leading-relaxed">
+                Descuentos aislados compran transacciones de corto plazo, pero erosionan el margen. La verdadera lealtad ocurre cuando el ecosistema combina relevancia, hábito y reconocimiento genuino en cada interacción.
+              </p>
+            </div>
+          </div>
+
+          <!-- Observación 2 -->
+          <div class="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            <div class="lg:col-span-2">
+              <span class="text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">TESIS 02</span>
+            </div>
+            <div class="lg:col-span-5">
+              <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink leading-tight">
+                La retención comienza antes de la primera renovación<span class="text-periwinkle">.</span>
+              </h3>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-inkMuted text-base leading-relaxed">
+                Intentar retener a un cliente cuando ya decidió cancelar es demasiado tarde. La permanencia se construye en los primeros días de uso, asegurando que perciba valor tangible desde el inicio.
+              </p>
+            </div>
+          </div>
+
+          <!-- Observación 3 -->
+          <div class="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            <div class="lg:col-span-2">
+              <span class="text-xs font-semibold uppercase tracking-eyebrow text-inkMuted">TESIS 03</span>
+            </div>
+            <div class="lg:col-span-5">
+              <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink leading-tight">
+                Del dato a una mejor decisión<span class="text-periwinkle">.</span>
+              </h3>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-inkMuted text-base leading-relaxed">
+                Acumular datos sin capacidad de activación es solo costo de almacenamiento. El valor aparece cuando cada señal del cliente gatilla una acción comercial oportuna, medible y rentable.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING & CONTACTO (Fondo Soft Lavender #C7B8E8) -->
+    <section id="contacto" class="bg-softLavender text-ink py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Columna Izquierda: Invitación + Configuración Gmail -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-4">
+              <p class="text-xs font-semibold uppercase tracking-eyebrow text-espresso">
+                04 / CONTACTO DIRECTO
+              </p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tightDisplay text-ink leading-[1.08]">
+                Conversemos sobre el próximo ciclo de crecimiento<span class="text-alabaster">.</span>
+              </h2>
+              <p class="text-espresso/85 text-base sm:text-lg leading-relaxed">
+                Cuéntanos brevemente tu desafío en lealtad, suscripciones, retención o estrategia de clientes. Te responderemos directamente desde nuestro equipo en Santiago.
+              </p>
+            </div>
+
+            <!-- Panel de Estado / Configuración de Cuenta Gmail Destino -->
+            <div class="bg-alabaster/90 border border-espresso/20 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 bg-espresso inline-block"></span>
+                  <span class="text-[11px] font-bold uppercase tracking-eyebrow text-ink">Conexión Gmail Activa</span>
+                </div>
+                <button id="toggle-gmail-config"
+                        type="button"
+                        class="text-xs font-semibold underline underline-offset-4 text-espresso hover:text-periwinkle transition-colors">
+                  Configurar correo destino
+                </button>
+              </div>
+
+              <p class="text-xs text-inkMuted leading-relaxed">
+                Destino actual: <strong id="current-gmail-display" class="text-ink font-semibold">tu.cuenta@gmail.com</strong>
+              </p>
+
+              <!-- Editor inline para probar con tu propio Gmail sin tocar código aún -->
+              <div id="gmail-config-panel" class="hidden pt-3 border-t border-hairline space-y-3">
+                <label for="custom-gmail-input" class="block text-[11px] font-semibold uppercase tracking-eyebrow text-inkMuted">
+                  Tu correo Gmail para pruebas en GitHub Pages:
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="custom-gmail-input"
+                         type="email"
+                         placeholder="ejemplo@gmail.com"
+                         class="flex-1 bg-white border border-espresso/30 px-3 py-2 text-sm text-ink focus:outline-none focus:border-espresso" />
+                  <button id="save-gmail-btn"
+                          type="button"
+                          class="bg-espresso text-alabaster hover:bg-limeAccent hover:text-ink font-display font-semibold text-xs px-4 py-2 transition-colors">
+                    Guardar
+                  </button>
+                </div>
+                <p class="text-[11px] text-inkMuted">
+                  Nota: Para dejarlo permanente en GitHub Pages, edita la variable <code class="bg-stoneCard px-1 py-0.5 text-ink">DEFAULT_GMAIL</code> en el código HTML.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario "Contactar a Outside" -->
+          <div class="lg:col-span-7">
+            <div class="bg-alabaster border border-espresso p-6 sm:p-10 shadow-[8px_8px_0px_0px_#18121E]">
+              <div class="flex items-center justify-between border-b border-hairline pb-5 mb-7">
+                <div>
+                  <span class="text-[10px] font-semibold uppercase tracking-eyebrow text-periwinkle block">NUEVA CONSULTA</span>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Contactar a Outside</h3>
+                </div>
+                <span class="px-2.5 py-1 bg-limeAccent text-ink font-display font-bold text-[11px] uppercase tracking-eyebrow">
+                  Vía Gmail ↗
+                </span>
+              </div>
+
+              <form id="outside-contact-form" class="space-y-6" novalidate>
+                <!-- Fila 1: Nombre y Empresa -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold uppercase tracking-eyebrow text-ink mb-2">
+                      Nombre <span class="text-periwinkle">*</span>
+                    </label>
+                    <input id="contact-name"
+                           name="nombre"
+                           type="text"
+                           required
+                           placeholder="Ej. Camila Soto"
+                           class="w-full bg-stoneCard border border-hairline focus:border-espresso focus:bg-white px-4 py-3.5 text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none transition-colors" />
+                  </div>
+
+                  <div>
+                    <label for="contact-company" class="block text-xs font-semibold uppercase tracking-eyebrow text-ink mb-2">
+                      Empresa <span class="text-periwinkle">*</span>
+                    </label>
+                    <input id="contact-company"
+                           name="empresa"
+                           type="text"
+                           required
+                           placeholder="Ej. Retail Andes S.A."
+                           class="w-full bg-stoneCard border border-hairline focus:border-espresso focus:bg-white px-4 py-3.5 text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none transition-colors" />
+                  </div>
+                </div>
+
+                <!-- Fila 2: Mail de contacto -->
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold uppercase tracking-eyebrow text-ink mb-2">
+                    Mail de contacto <span class="text-periwinkle">*</span>
+                  </label>
+                  <input id="contact-email"
+                         name="email"
+                         type="email"
+                         required
+                         placeholder="camila@empresa.cl"
+                         class="w-full bg-stoneCard border border-hairline focus:border-espresso focus:bg-white px-4 py-3.5 text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none transition-colors" />
+                </div>
+
+                <!-- Chips rápidos de tema -->
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-eyebrow text-ink mb-2.5">
+                    Área de interés (opcional)
+                  </span>
+                  <div class="flex flex-wrap gap-2" id="topic-chips">
+                    <button type="button" data-topic="Lealtad y Beneficios" class="topic-chip px-3 py-1.5 text-xs font-medium border border-hairline bg-stoneCard text-ink hover:border-espresso transition-colors">
+                      Lealtad
+                    </button>
+                    <button type="button" data-topic="Suscripciones y Retención" class="topic-chip px-3 py-1.5 text-xs font-medium border border-hairline bg-stoneCard text-ink hover:border-espresso transition-colors">
+                      Suscripciones
+                    </button>
+                    <button type="button" data-topic="Estrategia y Data" class="topic-chip px-3 py-1.5 text-xs font-medium border border-hairline bg-stoneCard text-ink hover:border-espresso transition-colors">
+                      Estrategia / Data
+                    </button>
+                    <button type="button" data-topic="Monetización y Alianzas" class="topic-chip px-3 py-1.5 text-xs font-medium border border-hairline bg-stoneCard text-ink hover:border-espresso transition-colors">
+                      Alianzas
+                    </button>
+                    <button type="button" data-topic="Otro motivo" class="topic-chip px-3 py-1.5 text-xs font-medium border border-hairline bg-stoneCard text-ink hover:border-espresso transition-colors">
+                      Otro
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Fila 3: Motivo del contacto -->
+                <div>
+                  <label for="contact-reason" class="block text-xs font-semibold uppercase tracking-eyebrow text-ink mb-2">
+                    Motivo del contacto <span class="text-periwinkle">*</span>
+                  </label>
+                  <textarea id="contact-reason"
+                            name="motivo"
+                            rows="4"
+                            required
+                            placeholder="Cuéntanos sobre tus objetivos de lealtad, suscripciones, retención o analítica de clientes..."
+                            class="w-full bg-stoneCard border border-hairline focus:border-espresso focus:bg-white px-4 py-3.5 text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none transition-colors resize-y"></textarea>
+                </div>
+
+                <!-- Mensaje de validación inline (reemplaza alert) -->
+                <div id="form-feedback" class="hidden p-4 border text-sm"></div>
+
+                <!-- Botón Principal de Envío a Gmail -->
+                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                  <button type="submit"
+                          class="btn-outside inline-flex items-center justify-center gap-3 bg-espresso text-alabaster hover:bg-limeAccent hover:text-ink font-display font-bold text-sm sm:text-base px-8 py-4 border border-espresso cursor-pointer">
+                    <span>Enviar a Outside por Gmail</span>
+                    <span class="arrow-diag text-base" aria-hidden="true">↗</span>
+                  </button>
+
+                  <span class="text-xs text-inkMuted">
+                    Abre Gmail pre-rellenado listo para enviar.
+                  </span>
+                </div>
+              </form>
+
+              <!-- Panel de Confirmación y Alternativas tras enviar -->
+              <div id="post-submit-actions" class="hidden mt-8 pt-6 border-t border-hairline space-y-4">
+                <div class="p-4 bg-limeAccent/40 border border-espresso text-ink text-sm">
+                  <p class="font-display font-bold mb-1">Mensaje preparado para Gmail ↗</p>
+                  <p class="text-xs text-ink/85">
+                    Si tu navegador bloqueó la pestaña emergente de Gmail, usa cualquiera de los accesos directos de abajo:
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                  <a id="direct-gmail-link"
+                     href="#"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="btn-outside inline-flex items-center gap-2 bg-espresso text-alabaster hover:bg-periwinkle hover:text-ink font-display font-semibold text-xs px-4 py-3 border border-espresso">
+                    <span>Abrir Gmail Web</span>
+                    <span class="arrow-diag">↗</span>
+                  </a>
+
+                  <a id="fallback-mailto-link"
+                     href="#"
+                     class="btn-outside inline-flex items-center gap-2 bg-stoneCard text-ink hover:bg-espresso hover:text-alabaster font-display font-semibold text-xs px-4 py-3 border border-hairline">
+                    <span>Usar app de correo predeterminada</span>
+                    <span>→</span>
+                  </a>
+
+                  <button id="copy-message-btn"
+                          type="button"
+                          class="inline-flex items-center gap-2 bg-white text-ink hover:bg-limeAccent font-display font-semibold text-xs px-4 py-3 border border-hairline transition-colors">
+                    <span>Copiar mensaje</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER MINIMALISTA -->
+  <footer class="bg-espresso text-alabaster border-t border-espressoDeep">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="font-display font-bold text-base tracking-tight text-alabaster">
+          Outside Co. — Santiago, Chile · Non-linear thinkers.
+        </p>
+        <p class="text-xs text-alabaster/60">
+          Estrategia · Lealtad · Suscripciones · Retención · Data &amp; Martech
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs uppercase tracking-eyebrow text-alabaster/75">
+        <a href="#que-hacemos" class="hover:text-limeAccent transition-colors">Qué hacemos</a>
+        <a href="#como-trabajamos" class="hover:text-limeAccent transition-colors">Cómo trabajamos</a>
+        <a href="#contacto" class="hover:text-limeAccent transition-colors">Contacto ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LÓGICA INTERACTIVA & CONEXIÓN GMAIL (100% ESTÁTICA PARA GITHUB PAGES)
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /**
+       * 1. CONFIGURACIÓN DE TU CUENTA GMAIL
+       * Reemplaza "tu.cuenta@gmail.com" por tu correo real de Gmail antes o después de subir a GitHub.
+       * También queda guardado en localStorage si lo editas desde la interfaz web.
+       */
+      const DEFAULT_GMAIL = 'tu.cuenta@gmail.com';
+      const STORAGE_KEY = 'outside_co_destino_gmail';
+
+      let targetGmail = localStorage.getItem(STORAGE_KEY) || DEFAULT_GMAIL;
+
+      const gmailDisplayEl = document.getElementById('current-gmail-display');
+      const toggleConfigBtn = document.getElementById('toggle-gmail-config');
+      const configPanel = document.getElementById('gmail-config-panel');
+      const customGmailInput = document.getElementById('custom-gmail-input');
+      const saveGmailBtn = document.getElementById('save-gmail-btn');
+
+      function updateGmailUI() {
+        gmailDisplayEl.textContent = targetGmail;
+        customGmailInput.value = targetGmail;
+      }
+      updateGmailUI();
+
+      toggleConfigBtn.addEventListener('click', () => {
+        configPanel.classList.toggle('hidden');
+      });
+
+      saveGmailBtn.addEventListener('click', () => {
+        const val = customGmailInput.value.trim();
+        if (val && val.includes('@')) {
+          targetGmail = val;
+          localStorage.setItem(STORAGE_KEY, targetGmail);
+          updateGmailUI();
+          configPanel.classList.add('hidden');
+          showFeedback('Correo Gmail de destino actualizado a: ' + targetGmail, 'success');
+        } else {
+          showFeedback('Por favor ingresa una dirección de correo válida.', 'error');
+        }
+      });
+
+      /**
+       * 2. MENÚ MÓVIL RESPONSIVO
+       */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      /**
+       * 3. INTERACTIVIDAD DEL DIAGRAMA SVG DEL HERO
+       */
+      const svgDiagram = document.getElementById('nonlinear-svg');
+      const loopBadge = document.getElementById('loop-status-badge');
+      const loopCaption = document.getElementById('loop-caption');
+      const states = [
+        { badge: 'ACTIVO', caption: 'Ciclo continuo: Adquisición → Hábito → Expansión' },
+        { badge: 'RETENCIÓN +', caption: 'Reducción de churn mediante señales predictivas' },
+        { badge: 'LTV MAX', caption: 'Monetización de audiencias y alianzas estratégicas' }
+      ];
+      let currentStateIdx = 0;
+
+      if (svgDiagram) {
+        svgDiagram.addEventListener('click', () => {
+          currentStateIdx = (currentStateIdx + 1) % states.length;
+          loopBadge.textContent = states[currentStateIdx].badge;
+          loopCaption.textContent = states[currentStateIdx].caption;
+        });
+      }
+
+      /**
+       * 4. CHIPS DE TEMA RÁPIDO EN EL FORMULARIO
+       */
+      let selectedTopic = '';
+      const topicChips = document.querySelectorAll('.topic-chip');
+      const reasonTextarea = document.getElementById('contact-reason');
+
+      topicChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const isAlreadySelected = chip.classList.contains('bg-espresso');
+          topicChips.forEach(c => {
+            c.classList.remove('bg-espresso', 'text-alabaster', 'border-espresso');
+            c.classList.add('bg-stoneCard', 'text-ink', 'border-hairline');
+          });
+
+          if (!isAlreadySelected) {
+            chip.classList.remove('bg-stoneCard', 'text-ink', 'border-hairline');
+            chip.classList.add('bg-espresso', 'text-alabaster', 'border-espresso');
+            selectedTopic = chip.dataset.topic;
+
+            if (!reasonTextarea.value.trim()) {
+              reasonTextarea.value = `Hola equipo de Outside, nos gustaría conversar sobre ${selectedTopic}. `;
+            }
+          } else {
+            selectedTopic = '';
+          }
+        });
+      });
+
+      /**
+       * 5. ENVÍO CONECTADO DIRECTAMENTE A GMAIL (SIN SERVIDOR / COMPATIBLE GITHUB PAGES)
+       *
+       * Nota opcional para envío silencioso en segundo plano (sin abrir pestaña de Gmail):
+       * Puedes usar FormSubmit.co apuntando a tu Gmail con fetch("https://formsubmit.co/ajax/" + targetGmail, ...)
+       * Por defecto, este formulario abre Gmail Web Compose directamente con todos los campos estructurados.
+       */
+      const contactForm = document.getElementById('outside-contact-form');
+      const feedbackBox = document.getElementById('form-feedback');
+      const postSubmitBox = document.getElementById('post-submit-actions');
+      const directGmailLink = document.getElementById('direct-gmail-link');
+      const fallbackMailtoLink = document.getElementById('fallback-mailto-link');
+      const copyMessageBtn = document.getElementById('copy-message-btn');
+
+      let lastFormattedBody = '';
+
+      function showFeedback(message, type) {
+        feedbackBox.textContent = message;
+        feedbackBox.classList.remove('hidden', 'bg-red-50', 'border-red-400', 'text-red-900', 'bg-limeAccent/40', 'border-espresso', 'text-ink');
+        if (type === 'error') {
+          feedbackBox.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+        } else {
+          feedbackBox.classList.add('bg-limeAccent/40', 'border-espresso', 'text-ink');
+        }
+      }
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nombre = document.getElementById('contact-name').value.trim();
+        const empresa = document.getElementById('contact-company').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const motivo = document.getElementById('contact-reason').value.trim();
+
+        // Validación básica
+        if (!nombre || !empresa || !email || !motivo) {
+          showFeedback('Por favor completa los 4 campos obligatorios: Nombre, Empresa, Mail de contacto y Motivo.', 'error');
+          return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showFeedback('Por favor ingresa un Mail de contacto con formato válido.', 'error');
+          return;
+        }
+
+        feedbackBox.classList.add('hidden');
+
+        // Construcción del asunto y cuerpo estructurado para Gmail
+        const subject = `[Outside Co. Web] Contacto de ${nombre} — ${empresa}`;
+        const bodyLines = [
+          'Hola equipo de Outside Co.,',
+          '',
+          'Se ha enviado una nueva solicitud de contacto desde la web:',
+          '--------------------------------------------------',
+          `• Nombre: ${nombre}`,
+          `• Empresa: ${empresa}`,
+          `• Mail de contacto: ${email}`,
+          selectedTopic ? `• Área de interés: ${selectedTopic}` : null,
+          '--------------------------------------------------',
+          '',
+          'Motivo del contacto:',
+          motivo,
+          '',
+          '— Enviado desde Outside Co. (GitHub Pages)'
+        ].filter(Boolean);
+
+        lastFormattedBody = bodyLines.join('\n');
+
+        // URL directa a Gmail Web Compose
+        const gmailComposeUrl =
+          `https://mail.google.com/mail/?view=cm&fs=1` +
+          `&to=${encodeURIComponent(targetGmail)}` +
+          `&su=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(lastFormattedBody)}`;
+
+        // URL alternativa mailto: para clientes locales
+        const mailtoUrl =
+          `mailto:${encodeURIComponent(targetGmail)}` +
+          `?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(lastFormattedBody)}`;
+
+        directGmailLink.href = gmailComposeUrl;
+        fallbackMailtoLink.href = mailtoUrl;
+        postSubmitBox.classList.remove('hidden');
+
+        // Abrir Gmail en una pestaña nueva
+        window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Botón para copiar al portapapeles (compatible con iframes y navegadores)
+      copyMessageBtn.addEventListener('click', () => {
+        if (!lastFormattedBody) return;
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = `Para: ${targetGmail}\n\n${lastFormattedBody}`;
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          const originalText = copyMessageBtn.innerHTML;
+          copyMessageBtn.innerHTML = '<span>¡Copiado al portapapeles! ✓</span>';
+          setTimeout(() => {
+            copyMessageBtn.innerHTML = originalText;
+          }, 2500);
+        } catch (err) {
+          showFeedback('No se pudo copiar automáticamente. Puedes usar el botón Abrir Gmail Web.', 'error');
+        }
+        document.body.removeChild(tempTextarea);
+      });
+    });
+  </script>
+</body>
+</html>
